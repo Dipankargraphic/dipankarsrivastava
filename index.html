@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dipankar Srivastava — Graphic Designer & Brand Identity Designer</title>
+<meta name="description" content="Dipankar Srivastava is a Graphic Designer with 3+ years of experience in branding, social media design, print media, AI creative design, and marketing graphics. View portfolio and hire for creative design projects.">
+<meta name="keywords" content="Graphic Designer, Portfolio, Brand Identity Designer, Social Media Designer, Creative Designer, Adobe Photoshop, Illustrator, Figma, AI Designer, Freelance Graphic Designer, Branding Expert, Marketing Designer, India Graphic Designer, Portfolio Website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F3EE;
+    --paper-alt:#ECE8DF;
+    --ink:#17170F;
+    --ink-soft:#4A4A3F;
+    --cyan:#00AEEF;
+    --magenta:#EC008C;
+    --yellow:#FFE800;
+    --line: rgba(23,23,15,0.14);
+    --radius: 2px;
+    --maxw: 1180px;
+    --font-display: 'Archivo Black', Impact, sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+
+  ::selection{ background:var(--magenta); color:var(--paper); }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+
+  /* ---------- Registration-mark / crop-mark motif ---------- */
+  .crop{
+    position:relative;
+  }
+  .crop::before, .crop::after{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    pointer-events:none;
+  }
+  .crop::before{
+    top:-1px; left:-1px;
+    border-top:1.5px solid var(--ink);
+    border-left:1.5px solid var(--ink);
+    opacity:0.55;
+  }
+  .crop::after{
+    bottom:-1px; right:-1px;
+    border-bottom:1.5px solid var(--ink);
+    border-right:1.5px solid var(--ink);
+    opacity:0.55;
+  }
+
+  /* CMYK color bar - the recurring signature divider */
+  .colorbar{
+    display:flex;
+    height:6px;
+    width:100%;
+  }
+  .colorbar span{ flex:1; }
+  .colorbar .c{ background:var(--cyan); }
+  .colorbar .m{ background:var(--magenta); }
+  .colorbar .y{ background:var(--yellow); }
+  .colorbar .k{ background:var(--ink); }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--magenta);
+    display:inline-block;
+  }
+
+  h1,h2,h3{ font-family:var(--font-display); font-weight:400; line-height:1.02; letter-spacing:-0.01em; }
+
+  /* Misregistration effect — the hero signature */
+  .misreg{
+    position:relative;
+    color:var(--ink);
+    display:inline-block;
+  }
+  .misreg::before,
+  .misreg::after{
+    content:attr(data-text);
+    position:absolute;
+    left:0; top:0;
+    width:100%;
+    z-index:-1;
+  }
+  .misreg::before{ color:var(--cyan); transform:translate(3px, 3px); }
+  .misreg::after{ color:var(--magenta); transform:translate(-3px, -2px); }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,243,238,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.05em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{ width:9px; height:9px; background:var(--magenta); display:inline-block; }
+  .navlinks{ display:flex; gap:34px; font-size:14px; }
+  .navlinks a{
+    position:relative; color:var(--ink-soft);
+    transition:color .2s ease;
+  }
+  .navlinks a:hover{ color:var(--ink); }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:-6px;
+    width:0; height:2px; background:var(--magenta);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .nav-cta{
+    font-family:var(--font-mono); font-size:13px;
+    border:1.5px solid var(--ink); padding:9px 18px;
+    transition: background .2s ease, color .2s ease;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+  .navtoggle{ display:none; }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.02em;
+    padding:14px 26px;
+    border:1.5px solid var(--ink);
+    display:inline-flex; align-items:center; gap:8px;
+    cursor:pointer;
+    background:transparent;
+    color:var(--ink);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--cyan), 8px 8px 0 var(--magenta); }
+  .btn.solid{ background:var(--ink); color:var(--paper); }
+  .btn.solid:hover{ box-shadow:4px 4px 0 var(--magenta), 8px 8px 0 var(--yellow); }
+  .btn-row{ display:flex; flex-wrap:wrap; gap:14px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:110px 0 70px;
+    position:relative;
+  }
+  .hero h1{
+    font-size:clamp(40px, 7vw, 84px);
+    margin-bottom:22px;
+  }
+  .hero-role{
+    font-family:var(--font-mono);
+    font-size:clamp(13px,1.6vw,16px);
+    color:var(--ink-soft);
+    margin-bottom:26px;
+    letter-spacing:0.02em;
+  }
+  .hero-role b{ color:var(--ink); font-weight:700; }
+  .hero p.lede{
+    max-width:620px;
+    font-size:17px;
+    color:var(--ink-soft);
+    margin-bottom:38px;
+  }
+  .hero-foot{
+    margin-top:64px;
+    display:flex; justify-content:space-between; align-items:flex-end;
+    flex-wrap:wrap; gap:20px;
+  }
+  .hero-tag{
+    font-family:var(--font-mono); font-size:12px; color:var(--ink-soft);
+  }
+
+  /* ---------- Sections generic ---------- */
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  .sec-head{ margin-bottom:56px; max-width:680px; }
+  .sec-head h2{ font-size:clamp(30px,4vw,46px); margin-top:4px; }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:64px; align-items:start;
+  }
+  .about-grid p{ color:var(--ink-soft); margin-bottom:18px; font-size:16px; max-width:520px; }
+  .chip-list{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+  .chip{
+    font-family:var(--font-mono); font-size:12.5px;
+    border:1px solid var(--line);
+    padding:9px 14px;
+    background:var(--paper-alt);
+    display:flex; align-items:center; gap:8px;
+  }
+  .chip i{ width:7px; height:7px; display:inline-block; }
+  .chip:nth-child(4n+1) i{ background:var(--cyan); }
+  .chip:nth-child(4n+2) i{ background:var(--magenta); }
+  .chip:nth-child(4n+3) i{ background:var(--yellow); border:1px solid var(--ink); }
+  .chip:nth-child(4n+4) i{ background:var(--ink); }
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--paper);
+    padding:34px 28px;
+    position:relative;
+    transition: background .25s ease;
+  }
+  .service-card:hover{ background:var(--paper-alt); }
+  .service-code{
+    font-family:var(--font-mono); font-size:11px; color:var(--ink-soft);
+    margin-bottom:26px; letter-spacing:0.05em;
+  }
+  .service-card h3{ font-family:var(--font-body); font-weight:700; font-size:19px; margin-bottom:10px; }
+  .service-card p{ font-size:14.5px; color:var(--ink-soft); }
+  .service-swatch{
+    position:absolute; top:0; right:0; width:34px; height:6px;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+  .skill-block h3{
+    font-family:var(--font-mono); font-size:13px; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--ink-soft); margin-bottom:20px; font-weight:700;
+  }
+  .skill-bars{ display:flex; flex-direction:column; gap:0; }
+  .skill-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 0; border-bottom:1px solid var(--line);
+    font-size:15.5px;
+  }
+  .skill-row:first-child{ border-top:1px solid var(--line); }
+  .skill-tag{
+    font-family:var(--font-mono); font-size:11px; color:var(--ink-soft);
+  }
+
+  /* ---------- Portfolio ---------- */
+  .folio-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:26px;
+  }
+  .folio-card{
+    border:1px solid var(--line);
+    padding:0;
+    overflow:hidden;
+    background:var(--paper-alt);
+  }
+  .folio-visual{
+    height:190px;
+    position:relative;
+    display:flex; align-items:flex-end;
+    padding:16px;
+  }
+  .folio-visual .mark{
+    font-family:var(--font-mono); font-size:11px; color:var(--paper);
+    background:rgba(0,0,0,0.28);
+    padding:5px 9px;
+  }
+  .folio-body{ padding:22px 22px 26px; }
+  .folio-body h3{ font-family:var(--font-body); font-weight:700; font-size:17px; margin-bottom:8px; }
+  .folio-body p{ font-size:14px; color:var(--ink-soft); }
+  .folio-visual.v1{ background:linear-gradient(135deg,var(--cyan),#0072B5); }
+  .folio-visual.v2{ background:linear-gradient(135deg,var(--magenta),#8E0060); }
+  .folio-visual.v3{ background:linear-gradient(135deg,var(--yellow),#C9A800); }
+  .folio-visual.v4{ background:linear-gradient(135deg,var(--ink),#3A3A2E); }
+  .folio-visual.v5{ background:linear-gradient(135deg,#00AEEF,var(--magenta)); }
+
+  /* ---------- Experience ---------- */
+  .docket{
+    border:1px solid var(--line);
+    padding:40px;
+    display:grid; grid-template-columns:220px 1fr; gap:40px;
+  }
+  .docket-head h3{ font-family:var(--font-body); font-weight:700; font-size:22px; margin-bottom:6px; }
+  .docket-head .co{ font-family:var(--font-mono); font-size:13px; color:var(--ink-soft); }
+  .docket-list li{
+    font-size:15.5px; color:var(--ink-soft);
+    padding:10px 0; border-bottom:1px dashed var(--line);
+    display:flex; gap:12px;
+  }
+  .docket-list li:first-child{ padding-top:0; }
+  .docket-list li span.n{ font-family:var(--font-mono); font-size:12px; color:var(--magenta); }
+
+  /* ---------- Why choose ---------- */
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .why-item{ background:var(--paper); padding:28px; display:flex; gap:14px; align-items:flex-start; }
+  .why-item .check{
+    font-family:var(--font-mono); color:var(--cyan); font-size:18px; line-height:1; flex-shrink:0; margin-top:2px;
+  }
+  .why-item p{ font-size:15px; }
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .testi-card{
+    border:1px solid var(--line); padding:34px; background:var(--paper-alt);
+  }
+  .stars{ color:var(--magenta); letter-spacing:2px; margin-bottom:16px; font-size:14px; }
+  .testi-card p.quote{ font-size:17px; margin-bottom:0; }
+
+  /* ---------- Contact ---------- */
+  .contact{ border-bottom:none; }
+  .contact-inner{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:end;
+  }
+  .contact h2{ font-size:clamp(34px,5vw,56px); margin-bottom:16px; }
+  .contact p.lede{ color:var(--ink-soft); font-size:17px; max-width:460px; margin-bottom:30px; }
+  .contact-details{ display:flex; flex-direction:column; gap:16px; }
+  .contact-details a, .contact-details .row{
+    font-family:var(--font-mono); font-size:14.5px;
+    display:flex; gap:12px; align-items:center;
+    padding-bottom:14px; border-bottom:1px solid var(--line);
+  }
+  .contact-details .tag{ color:var(--ink-soft); width:18px; }
+
+  footer{
+    padding:36px 0;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  footer .fmeta{ font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); }
+  footer .flogo{ font-family:var(--font-display); font-size:20px; }
+
+  /* ---------- Reveal-on-scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2.5px solid var(--magenta); outline-offset:3px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .about-grid, .skills-grid, .contact-inner{ grid-template-columns:1fr; gap:40px; }
+    .services-grid{ grid-template-columns:repeat(2,1fr); }
+    .folio-grid{ grid-template-columns:repeat(2,1fr); }
+    .why-grid{ grid-template-columns:1fr 1fr; }
+    .testi-grid{ grid-template-columns:1fr; }
+    .docket{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 640px){
+    .navlinks{ display:none; }
+    .wrap{ padding:0 20px; }
+    .services-grid, .folio-grid, .why-grid{ grid-template-columns:1fr; }
+    .hero{ padding:80px 0 50px; }
+    section{ padding:64px 0; }
+    .misreg::before, .misreg::after{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>DIPANKAR&nbsp;SRIVASTAVA</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio — 2026 Edition</p>
+      <h1><span class="misreg" data-text="Hi, I'm Dipankar Srivastava">Hi, I'm Dipankar Srivastava</span></h1>
+      <p class="hero-role"><b>Graphic Designer</b> &nbsp;/&nbsp; <b>Brand Identity Designer</b> &nbsp;/&nbsp; <b>AI Creative Designer</b></p>
+      <p class="lede">I create visually compelling designs that help brands stand out. With 3+ years of experience in graphic design, I specialize in branding, social media creatives, marketing campaigns, print materials, and AI-powered visual design.</p>
+      <p class="lede" style="margin-top:-24px;">Whether you're a startup, business, or agency, I transform ideas into impactful visual experiences.</p>
+      <div class="btn-row">
+        <a href="#portfolio" class="btn solid">View Portfolio</a>
+        <a href="#contact" class="btn">Hire Me</a>
+        <a href="#" class="btn">Download Resume</a>
+      </div>
+      <div class="hero-foot">
+        <span class="hero-tag">Based in Lucknow, Uttar Pradesh, India</span>
+        <span class="hero-tag">C:00 &nbsp;M:00 &nbsp;Y:00 &nbsp;K:100</span>
+      </div>
+    </div>
+    <div class="colorbar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="eyebrow">About Me</p>
+          <h2 style="font-size:clamp(28px,3.6vw,42px); margin-bottom:22px;">Turning Ideas Into Creative Visual Experiences</h2>
+          <p>I'm a passionate graphic designer with over 3 years of professional experience creating designs for businesses, startups, and brands.</p>
+          <p>I believe great design is more than aesthetics — it's about communicating ideas effectively and leaving a lasting impression.</p>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Expertise</p>
+          <div class="chip-list">
+            <span class="chip"><i></i>Brand Identity Design</span>
+            <span class="chip"><i></i>Social Media Design</span>
+            <span class="chip"><i></i>Advertisement Creatives</span>
+            <span class="chip"><i></i>Poster &amp; Banner Design</span>
+            <span class="chip"><i></i>Print Design</span>
+            <span class="chip"><i></i>Packaging Design</span>
+            <span class="chip"><i></i>Presentation Design</span>
+            <span class="chip"><i></i>AI Image Creation</span>
+            <span class="chip"><i></i>Marketing Creatives</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Services</p>
+        <h2>What I Do</h2>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <div class="service-swatch" style="background:var(--cyan);"></div>
+          <div class="service-code">SVC / 01 — IDENTITY</div>
+          <h3>Brand Identity</h3>
+          <p>Logos, brand guidelines, business cards, and complete branding systems.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-swatch" style="background:var(--magenta);"></div>
+          <div class="service-code">SVC / 02 — SOCIAL</div>
+          <h3>Social Media Design</h3>
+          <p>Instagram posts, LinkedIn creatives, Facebook ads, carousel posts, reels thumbnails.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-swatch" style="background:var(--yellow);"></div>
+          <div class="service-code">SVC / 03 — CAMPAIGN</div>
+          <h3>Marketing Design</h3>
+          <p>Flyers, brochures, banners, promotional graphics, campaign creatives.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-swatch" style="background:var(--ink);"></div>
+          <div class="service-code">SVC / 04 — PRINT</div>
+          <h3>Print Design</h3>
+          <p>Visiting cards, standees, catalogs, packaging, labels, and brochures.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-swatch" style="background:var(--cyan);"></div>
+          <div class="service-code">SVC / 05 — AI</div>
+          <h3>AI Creative Design</h3>
+          <p>High-quality AI-generated visuals, product mockups, and creative concepts.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-swatch" style="background:var(--magenta);"></div>
+          <div class="service-code">SVC / 06 — DECKS</div>
+          <h3>Presentation Design</h3>
+          <p>Professional PowerPoint presentations and pitch decks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Skills</p>
+        <h2>Tools of the Trade</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-block reveal">
+          <h3>Design Software</h3>
+          <div class="skill-bars">
+            <div class="skill-row"><span>Adobe Photoshop</span><span class="skill-tag">RASTER</span></div>
+            <div class="skill-row"><span>Adobe Illustrator</span><span class="skill-tag">VECTOR</span></div>
+            <div class="skill-row"><span>Adobe InDesign</span><span class="skill-tag">LAYOUT</span></div>
+            <div class="skill-row"><span>Adobe After Effects</span><span class="skill-tag">MOTION</span></div>
+            <div class="skill-row"><span>Adobe Premiere Pro</span><span class="skill-tag">VIDEO</span></div>
+            <div class="skill-row"><span>Figma</span><span class="skill-tag">UI/UX</span></div>
+            <div class="skill-row"><span>Canva</span><span class="skill-tag">QUICK</span></div>
+          </div>
+        </div>
+        <div class="skill-block reveal">
+          <h3>AI Tools</h3>
+          <div class="skill-bars">
+            <div class="skill-row"><span>ChatGPT</span><span class="skill-tag">CONCEPT</span></div>
+            <div class="skill-row"><span>Adobe Firefly</span><span class="skill-tag">GEN-FILL</span></div>
+            <div class="skill-row"><span>Midjourney</span><span class="skill-tag">IMAGE</span></div>
+            <div class="skill-row"><span>Ideogram</span><span class="skill-tag">TYPE</span></div>
+            <div class="skill-row"><span>Leonardo AI</span><span class="skill-tag">RENDER</span></div>
+            <div class="skill-row"><span>Gemini</span><span class="skill-tag">IDEATE</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Portfolio</p>
+        <h2>Featured Projects</h2>
+      </div>
+      <div class="folio-grid">
+        <div class="folio-card reveal">
+          <div class="folio-visual v1"><span class="mark">01 / IDENTITY</span></div>
+          <div class="folio-body">
+            <h3>Brand Identity Design</h3>
+            <p>Modern logo and branding projects for businesses.</p>
+          </div>
+        </div>
+        <div class="folio-card reveal">
+          <div class="folio-visual v2"><span class="mark">02 / SOCIAL</span></div>
+          <div class="folio-body">
+            <h3>Social Media Campaigns</h3>
+            <p>Creative posts designed for maximum engagement.</p>
+          </div>
+        </div>
+        <div class="folio-card reveal">
+          <div class="folio-visual v3"><span class="mark">03 / ADS</span></div>
+          <div class="folio-body">
+            <h3>Product Advertisement</h3>
+            <p>High-converting promotional creatives.</p>
+          </div>
+        </div>
+        <div class="folio-card reveal">
+          <div class="folio-visual v4"><span class="mark">04 / PRINT</span></div>
+          <div class="folio-body">
+            <h3>Print Media</h3>
+            <p>Professional brochures, posters, catalogs, and banners.</p>
+          </div>
+        </div>
+        <div class="folio-card reveal">
+          <div class="folio-visual v5"><span class="mark">05 / AI</span></div>
+          <div class="folio-body">
+            <h3>AI Generated Creative Projects</h3>
+            <p>Innovative AI-assisted visual concepts and campaigns.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Experience</p>
+        <h2>Work History</h2>
+      </div>
+      <div class="docket reveal">
+        <div class="docket-head">
+          <h3>Graphic Designer</h3>
+          <p class="co">Tarang Arts</p>
+        </div>
+        <ul class="docket-list">
+          <li><span class="n">01</span> Designed social media campaigns</li>
+          <li><span class="n">02</span> Created marketing creatives</li>
+          <li><span class="n">03</span> Product listing graphics for Amazon</li>
+          <li><span class="n">04</span> Promotional banners</li>
+          <li><span class="n">05</span> Brand advertising materials</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE ME -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Why Choose Me</p>
+        <h2>Built for Client Confidence</h2>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why-item"><span class="check">✓</span><p>Creative &amp; original designs</p></div>
+        <div class="why-item"><span class="check">✓</span><p>Attention to detail</p></div>
+        <div class="why-item"><span class="check">✓</span><p>Fast turnaround</p></div>
+        <div class="why-item"><span class="check">✓</span><p>Professional communication</p></div>
+        <div class="why-item"><span class="check">✓</span><p>Unlimited creativity</p></div>
+        <div class="why-item"><span class="check">✓</span><p>Client satisfaction focused</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Testimonials</p>
+        <h2>What Clients Say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote">Dipankar consistently delivers creative designs that perfectly match our brand identity.</p>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote">Professional, creative, and always delivers on time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div class="reveal">
+          <p class="eyebrow">Let's Work Together</p>
+          <h2>Have a project in mind?</h2>
+          <p class="lede">Let's create something amazing together.</p>
+          <div class="btn-row">
+            <a href="mailto:marketingzila648@gmail.com" class="btn solid">Email Me</a>
+            <a href="tel:+918252897023" class="btn">Call Me</a>
+          </div>
+        </div>
+        <div class="contact-details reveal">
+          <a href="mailto:marketingzila648@gmail.com"><span class="tag">@</span> marketingzila648@gmail.com</a>
+          <a href="tel:+918252897023"><span class="tag">#</span> +91 82528 97023</a>
+          <div class="row"><span class="tag">°</span> Lucknow, Uttar Pradesh, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="colorbar" style="margin-top:70px;"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; width:100%;">
+    <div>
+      <div class="flogo">Dipankar Srivastava</div>
+      <div class="fmeta">Graphic Designer • Brand Identity • Social Media Design • AI Creative Design</div>
+    </div>
+    <div class="fmeta">© 2026 Dipankar Srivastava. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
